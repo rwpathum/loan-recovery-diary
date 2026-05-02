@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: loan-recovery-diary
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: APP_PIN
+        value: 1234
+      - key: DATABASE_URL
+        fromDatabase:
+          name: lrd-db
+          property: connectionString
+
+databases:
+  - name: lrd-db
+    databaseName: lrd
+    user: lrd

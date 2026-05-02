@@ -1,0 +1,62 @@
+# Loan Recovery Diary — Personal Web App
+
+Your private Loan Recovery Diary, accessible from any browser.
+Protected by a 4-digit PIN. No login accounts needed.
+
+---
+
+## How to Deploy FREE (15-20 minutes)
+
+### Option A — Render.com (Recommended, FREE)
+
+1. Create account at github.com
+2. Create new repository: "loan-recovery-diary"
+3. Upload all files from this folder
+4. Create account at render.com
+5. Click New + → Web Service → connect your GitHub repo
+6. Render auto-detects render.yaml and deploys
+7. Your app is live at: https://loan-recovery-diary.onrender.com
+
+To change your PIN:
+- In Render dashboard → Environment → Change APP_PIN to your preferred 4-digit number
+
+---
+
+### Option B — Run Locally (on your own PC)
+
+1. Install Python from python.org
+2. Open Command Prompt / Terminal
+3. Navigate to this folder
+4. Run these commands:
+
+```
+pip install flask flask-sqlalchemy gunicorn
+python app.py
+```
+
+5. Open browser and go to: http://localhost:5000
+6. Default PIN: 1234
+
+---
+
+## Files
+- app.py          → Backend server
+- requirements.txt → Python packages
+- render.yaml      → Auto-deploy config
+- templates/app.html → Complete web app
+
+---
+
+## Default PIN
+1234 (change it in render.yaml → APP_PIN)
+
+## Features
+- PIN protection
+- Loan Data Entry (ADD, DELETE, UPDATE, auto-load)
+- Recovery Action Entry (auto-load borrower, save actions)
+- Loan Search (full details + history)
+- Loan Data Store (all loans, filter, edit)
+- Recovery Action Store (all actions, filter)
+- Dashboard with stats
+- Unlimited records
+- Works on any PC, phone, tablet
